@@ -8,6 +8,8 @@ log_custom() {
 # 初期値設定
 PORT="${DB_PORT:-5432}"
 DB_USER="${POSTGRES_USER:-postgres}"
+NODE_NAME=(hostname)
+PRIORITY=${PRIORITY:100}
 
 if [ -z "$INTERFACE" ]; then
     INTERFACE=$(ip route get "$VIP" | awk '{for(i=1;i<=NF;i++) if($i=="dev") print $(i+1)}')
@@ -31,7 +33,7 @@ EOT
 chmod +x /usr/local/bin/check_pg.sh
 
 # 2. Keepalived 設定生成
-log_custom "Configuring VRRP for VIP ${VIP} on ${INTERFACE} (Node: ${REPMGR_NODE_NAME})"
+log_custom "Configuring VRRP for VIP ${VIP} on ${INTERFACE} (Node: ${NODE_NAME})"
 
 cat <<EOT > /etc/keepalived/keepalived.conf
 vrrp_script check_pg {
