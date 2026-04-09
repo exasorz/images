@@ -9,7 +9,7 @@ log_custom() {
 PORT="${DB_PORT:-5432}"
 DB_USER="${POSTGRES_USER:-postgres}"
 NODE_NAME=(hostname)
-PRIORITY=${PRIORITY:100}
+PRIORITY=${PRIORITY:-100}
 
 if [ -z "$INTERFACE" ]; then
     INTERFACE=$(ip route get "$VIP" | awk '{for(i=1;i<=NF;i++) if($i=="dev") print $(i+1)}')
