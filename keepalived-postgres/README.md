@@ -2,10 +2,10 @@
 
 ## 概要
 
-keepalived を利用して仮想IPを定義し、多重化された PostgreSQLの接続先を切り替える。
-このコンテナは network_mode は host 前提であり、
-仮想IPへのアクセスがあった場合は、同一ルータID内のMASTERマシン内にある PostgreSQL へ転送する。
-なお、このコンテナにはPostgreSQLは含まれないため、別途導入が必要。
+keepalived を利用して仮想IPを定義し、多重化された PostgreSQLの接続先を切り替える。<br>
+このコンテナは network_mode は host 前提であり、<br>
+仮想IPへのアクセスがあった場合は、同一ルータID内のMASTERマシン内にある PostgreSQL へ転送する。<br>
+なお、このコンテナにはPostgreSQLは含まれないため、別途導入が必要。<br>
 
 
 ## 利用方法
