@@ -15,4 +15,4 @@ ENV DB_HOST="db" \
 COPY backup-script.sh /etc/cron.daily/backup-script.sh
 RUN chmod +x /etc/cron.daily/backup-script.sh
 
-CMD ["cron", "-f"]
+CMD ["crond", "-f"]
